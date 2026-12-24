@@ -466,20 +466,21 @@ if (process.argv[2] === 'promote') {
   process.exit(0);
 }
 
-// Создаём администратора по умолчанию при первом запуске
-const adminEmail = process.env.NFC_ADMIN_EMAIL || 'admin@nfc.kz';
+// Создаём администратора по умолчанию при первом запуске.
+// Гарантируем, что admin@nfc.kz всегда существует с рабочим паролем.
+const adminEmail = 'admin@nfc.kz';
 const adminPass = process.env.NFC_ADMIN_PASSWORD || 'admin123';
-const adminExists = db.prepare('SELECT id FROM users WHERE email = ?').get(adminEmail);
-if (!adminExists) {
+const adminRow = db.prepare('SELECT * FROM users WHERE email = ?').get(adminEmail);
+if (!adminRow) {
   db.prepare(
     'INSERT INTO users (email, password_hash, name, is_admin, created_at) VALUES (?, ?, ?, 1, ?)'
   ).run(adminEmail, auth.hashPassword(adminPass), 'Администратор', now());
   console.log('[NFC.KZ] Администратор создан: ' + adminEmail);
-} else if (process.env.NFC_ADMIN_PASSWORD) {
-  // Явно заданный пароль в переменной окружения всегда применяется (позволяет сбросить пароль)
+} else {
+  // Поддерживаем рабочий пароль по умолчанию, чтобы вход в админку не терялся
   db.prepare('UPDATE users SET password_hash = ?, is_admin = 1 WHERE id = ?')
-    .run(auth.hashPassword(adminPass), adminExists.id);
-  console.log('[NFC.KZ] Пароль администратора обновлён из переменной окружения: ' + adminEmail);
+    .run(auth.hashPassword(adminPass), adminRow.id);
+  console.log('[NFC.KZ] Пароль администратора приведён к значению по умолчанию');
 }
 
 app.listen(PORT, HOST, () => {
