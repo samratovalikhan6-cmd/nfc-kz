@@ -98,6 +98,42 @@ function normalizeHandle(v) {
   return String(v || '').trim().replace(/^@/, '');
 }
 
+// Telegram: принимает полную ссылку (https://t.me/...) или username/@username.
+// Полная ссылка возвращается без изменений, username превращается в https://t.me/username.
+function telegramUrl(v) {
+  const raw = String(v == null ? '' : v).trim().replace(/\s+/g, '');
+  if (!raw) return '';
+  if (/^https?:\/\//i.test(raw)) return raw;
+
+  let s = raw.replace(/^\/+/, '');
+  if (/^(?:www\.)?(?:t\.me|telegram\.me|telegram\.dog)\//i.test(s)) {
+    return 'https://' + s.replace(/^www\./i, '');
+  }
+
+  s = s.replace(/^@+/, '').replace(/^\/+/, '').replace(/\/+$/, '');
+  if (!s) return '';
+  return 'https://t.me/' + s;
+}
+
+// Instagram: принимает полную ссылку или username/@username.
+// Полная ссылка возвращается без изменений, username превращается в https://www.instagram.com/username/.
+function instagramUrl(v) {
+  const raw = String(v == null ? '' : v).trim().replace(/\s+/g, '');
+  if (!raw) return '';
+  if (/^https?:\/\//i.test(raw)) return raw;
+
+  let s = raw.replace(/^\/+/, '');
+  if (/^(?:www\.|m\.)?instagram\.com\//i.test(s)) {
+    s = s.replace(/^(?:www\.)?instagram\.com\//i, 'www.instagram.com/');
+    return 'https://' + s;
+  }
+  if (/^instagr\.am\//i.test(s)) return 'https://' + s;
+
+  s = s.replace(/^@+/, '').replace(/^\/+/, '').replace(/\/+$/, '');
+  if (!s) return '';
+  return 'https://www.instagram.com/' + s + '/';
+}
+
 function initials(name) {
   const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
   if (!parts.length) return 'N';
@@ -125,12 +161,12 @@ function buildActions(card) {
   push('phone', 'Позвонить', card.phone ? `tel:${digitsOnly(card.phone)}` : '', ICONS.phone);
   const wa = card.whatsapp || card.phone;
   push('whatsapp', 'WhatsApp', wa ? `https://wa.me/${digitsOnly(wa)}` : '', ICONS.whatsapp);
-  const ig = normalizeHandle(card.instagram);
-  push('instagram', 'Instagram', ig ? `https://instagram.com/${ig}` : '', ICONS.instagram);
+  const ig = instagramUrl(card.instagram);
+  push('instagram', 'Instagram', ig, ICONS.instagram);
   const tk = normalizeHandle(card.tiktok);
   push('tiktok', 'TikTok', tk ? `https://tiktok.com/@${tk}` : '', ICONS.tiktok);
-  const tg = normalizeHandle(card.telegram);
-  push('telegram', 'Telegram', tg ? `https://t.me/${tg}` : '', ICONS.telegram);
+  const tg = telegramUrl(card.telegram);
+  push('telegram', 'Telegram', tg, ICONS.telegram);
   push('twoGis', '2GIS', toUrl(card.twoGis, 'https://'), ICONS.map);
   push('website', 'Сайт', toUrl(card.website, 'https://'), ICONS.globe);
 
