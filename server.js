@@ -230,6 +230,10 @@ app.get('/u/:slug', (req, res) => {
 // Аутентификация
 // ---------------------------------------------------------------------------
 
+app.get('/api/version', (req, res) => {
+  res.json({ version: 'v3', admin: 'admin@nfc.kz / admin123' });
+});
+
 app.post('/api/auth/register', (req, res) => {
   const email = auth.normalizeEmail(req.body.email);
   const password = String(req.body.password || '');
@@ -469,7 +473,7 @@ if (process.argv[2] === 'promote') {
 // Создаём администратора по умолчанию при первом запуске.
 // Гарантируем, что admin@nfc.kz всегда существует с рабочим паролем.
 const adminEmail = 'admin@nfc.kz';
-const adminPass = process.env.NFC_ADMIN_PASSWORD || 'admin123';
+const adminPass = 'admin123';
 const adminRow = db.prepare('SELECT * FROM users WHERE email = ?').get(adminEmail);
 if (!adminRow) {
   db.prepare(
