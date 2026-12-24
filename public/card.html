@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Цифровая визитка — NFC.KZ</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Цифровая визитка на платформе NFC.KZ">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .pub-bg { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 16px; background: #0b0b0c; position: relative; overflow: hidden; }
+    .pub-bg::before { content: ''; position: absolute; inset: 0; background: radial-gradient(70% 50% at 50% 0%, rgba(255,255,255,.07), transparent 60%); pointer-events: none; }
+    .pub-stage { position: relative; z-index: 1; width: 100%; max-width: 440px; }
+    .pub-by { text-align: center; margin-top: 28px; }
+    .pub-by a { color: #71717a; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+    .pub-by a:hover { color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="pub-bg">
+    <div>
+      <div class="pub-stage ncard-stage" id="card-stage"></div>
+      <div class="pub-by"><a href="/">Создано с NFC.KZ</a></div>
+    </div>
+  </div>
+  <script>window.__CARD__ = __CARD_JSON__;</script>
+  <script src="/js/render.js"></script>
+  <script src="/js/card.js"></script>
+</body>
+</html>

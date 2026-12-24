@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NFC.KZ — конструктор цифровых визиток</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="NFC.KZ — создайте индивидуальную цифровую визитку для компании или предпринимателя. Одно касание — и все ваши контакты у клиента.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">NFC</span>
+        <span>NFC<b>.KZ</b></span>
+      </a>
+      <nav class="nav-actions">
+        <a href="/login.html" class="btn btn-ghost" id="nav-login">Войти</a>
+        <a href="/app.html" class="btn btn-primary" id="nav-cta">Создать визитку</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Цифровые визитки нового поколения</span>
+          <h1 class="h-display">Ваша компания — в одном касании</h1>
+          <p class="lead">
+            NFC.KZ превращает обычную визитку в современную цифровую страницу.
+            Все контакты, соцсети и сайт — по одной ссылке, в красивом фирменном стиле.
+          </p>
+          <div class="hero-cta">
+            <a href="/app.html" class="btn btn-primary btn-lg">Создать визитку</a>
+            <a href="#templates" class="btn btn-ghost btn-lg">Посмотреть шаблоны</a>
+          </div>
+          <div class="hero-note">
+            <span class="tick">✓</span> Бесплатно
+            <span class="tick">✓</span> Без подписок
+            <span class="tick">✓</span> Готово за 2 минуты
+          </div>
+        </div>
+
+        <div class="phone-mock">
+          <div class="phone-screen">
+            <div class="hero-card-wrap">
+              <div class="ncard-stage" id="hero-card"></div>
+            </div>
+          </div>
+          <div class="float-chip c1"><span class="ic" style="background:#eafaf1;color:#16a34a">✓</span> Контакты сохранены</div>
+          <div class="float-chip c2"><span class="ic" style="background:#eef2ff;color:#4f46e5">↗</span> Переход по ссылке</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Возможности</span>
+          <h2 class="h2">Всё, что нужно для первого впечатления</h2>
+          <p class="lead">Цифровая визитка работает на смартфоне и компьютере и всегда остаётся актуальной.</p>
+        </div>
+        <div class="features">
+          <div class="feature reveal">
+            <div class="feature-ic">📱</div>
+            <h3>Одно касание</h3>
+            <p>Клиент сканирует NFC-метку или открывает ссылку — и мгновенно получает все ваши контакты.</p>
+          </div>
+          <div class="feature reveal">
+            <div class="feature-ic">🎨</div>
+            <h3>Свой дизайн</h3>
+            <p>Цвета, шрифты, кнопки и шаблоны. Настраивайте визитку под фирменный стиль компании.</p>
+          </div>
+          <div class="feature reveal">
+            <div class="feature-ic">🔗</div>
+            <h3>Личная ссылка</h3>
+            <p>Уникальный адрес вида nfc.kz/u/company. Делитесь им в мессенджерах, соцсетях и на печати.</p>
+          </div>
+          <div class="feature reveal">
+            <div class="feature-ic">🔃</div>
+            <h3>Мгновенные изменения</h3>
+            <p>Обновили телефон или адрес? Изменения сразу отражаются на странице без перепечатки визиток.</p>
+          </div>
+          <div class="feature reveal">
+            <div class="feature-ic">🌐</div>
+            <h3>Все соцсети вместе</h3>
+            <p>WhatsApp, Instagram, TikTok, Telegram, 2GIS и сайт — в одном месте, кнопками в один клик.</p>
+          </div>
+          <div class="feature reveal">
+            <div class="feature-ic">🛡️</div>
+            <h3>Безопасно и просто</h3>
+            <p>Защищённые аккаунты, надёжное хранение данных и понятный интерфейс без лишнего.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="templates" style="background:var(--bg-soft)">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Шаблоны</span>
+          <h2 class="h2">Готовые стили оформления</h2>
+          <p class="lead">Выберите шаблон, настройте цвета и кнопки — и визитка готова.</p>
+        </div>
+        <div class="tpl-grid" id="tpl-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Как это работает</span>
+          <h2 class="h2">Три простых шага</h2>
+        </div>
+        <div class="steps">
+          <div class="step reveal">
+            <div class="step-num">1</div>
+            <h3>Заполните данные</h3>
+            <p>Компания, контакты, соцсети и описание. Все поля необязательные — заполняйте только нужное.</p>
+          </div>
+          <div class="step reveal">
+            <div class="step-num">2</div>
+            <h3>Настройте дизайн</h3>
+            <p>Выберите шаблон, цвета и стиль кнопок. Результат виден сразу в режиме реального времени.</p>
+          </div>
+          <div class="step reveal">
+            <div class="step-num">3</div>
+            <h3>Опубликуйте</h3>
+            <p>Получите личную ссылку nfc.kz/u/… и делитесь ею где угодно. Изменения — в любой момент.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <span class="eyebrow" style="color:#a1a1aa">Начните прямо сейчас</span>
+          <h2 class="h2" style="margin:14px 0">Создайте визитку за пару минут</h2>
+          <p class="lead" style="max-width:520px;margin:0 auto 28px">Бесплатно, без подписок и банковских карт. Просто зарегистрируйтесь и начинайте.</p>
+          <a href="/app.html" class="btn btn-white btn-lg">Создать визитку</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">NFC</span>
+        <span>NFC<b>.KZ</b></span>
+      </a>
+      <div class="footer-links">
+        <a href="/login.html">Войти</a>
+        <a href="/app.html">Мои визитки</a>
+        <a href="#templates">Шаблоны</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/render.js"></script>
+  <script src="/js/landing.js"></script>
+</body>
+</html>

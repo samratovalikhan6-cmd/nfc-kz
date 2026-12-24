@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мои визитки — NFC.KZ</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="page">
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">NFC</span>
+        <span>NFC<b>.KZ</b></span>
+      </a>
+      <div class="user-menu" id="user-menu">
+        <button class="user-btn" id="user-btn">
+          <span class="avatar" id="user-avatar">N</span>
+          <span id="user-name">Аккаунт</span>
+        </button>
+        <div class="dropdown" id="user-dropdown">
+          <button class="dropdown-item" id="dd-dashboard">📇 Мои визитки</button>
+          <button class="dropdown-item" id="dd-admin" hidden>🛡️ Админ-панель</button>
+          <button class="dropdown-item danger" id="dd-logout">Выйти</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-root"></main>
+
+  <!-- Оверлей предпросмотра для мобильных -->
+  <div id="preview-overlay" hidden>
+    <div class="preview-overlay-head">
+      <span>Предпросмотр</span>
+      <button class="btn btn-ghost btn-sm" id="preview-close">Закрыть</button>
+    </div>
+    <div class="preview-overlay-body">
+      <div class="ncard-stage" id="preview-overlay-stage"></div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/render.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Render Blueprint — развёртывание NFC.KZ одной кнопкой
+# Подключите этот репозиторий на dashboard.render.com
+services:
+  - type: web
+    name: nfc-kz
+    runtime: docker
+    plan: standard          # для постоянного диска нужен платный план
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data/db
+      - key: UPLOADS_DIR
+        value: /var/data/uploads
+      - key: NFC_ADMIN_EMAIL
+        value: admin@nfc.kz
+      - key: NFC_ADMIN_PASSWORD
+        value: CHANGE_ME_STRONG_PASSWORD
+    disk:
+      name: nfc-data
+      mountPath: /var/data
+      sizeGB: 1
