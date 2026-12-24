@@ -474,12 +474,12 @@ if (!adminExists) {
   db.prepare(
     'INSERT INTO users (email, password_hash, name, is_admin, created_at) VALUES (?, ?, ?, 1, ?)'
   ).run(adminEmail, auth.hashPassword(adminPass), 'Администратор', now());
-  console.log('-----------------------------------------------');
-  console.log('  Создан администратор по умолчанию:');
-  console.log(`  Email:    ${adminEmail}`);
-  console.log(`  Пароль:   ${adminPass}`);
-  console.log('  (измените пароль после первого входа)');
-  console.log('-----------------------------------------------');
+  console.log('[NFC.KZ] Администратор создан: ' + adminEmail);
+} else if (process.env.NFC_ADMIN_PASSWORD) {
+  // Явно заданный пароль в переменной окружения всегда применяется (позволяет сбросить пароль)
+  db.prepare('UPDATE users SET password_hash = ?, is_admin = 1 WHERE id = ?')
+    .run(auth.hashPassword(adminPass), adminExists.id);
+  console.log('[NFC.KZ] Пароль администратора обновлён из переменной окружения: ' + adminEmail);
 }
 
 app.listen(PORT, HOST, () => {
