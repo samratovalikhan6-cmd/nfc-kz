@@ -121,6 +121,7 @@ function publicCardShape(card) {
     instagram: card.instagram,
     tiktok: card.tiktok,
     telegram: card.telegram,
+    kaspiPay: card.kaspi_pay,
     twoGis: card.two_gis,
     website: card.website,
     design,
@@ -143,6 +144,7 @@ function cardShapeForOwner(card) {
     instagram: card.instagram,
     tiktok: card.tiktok,
     telegram: card.telegram,
+    kaspi_pay: card.kaspi_pay,
     two_gis: card.two_gis,
     website: card.website,
     design: safeParse(card.design),
@@ -231,7 +233,7 @@ app.get('/u/:slug', (req, res) => {
 // ---------------------------------------------------------------------------
 
 app.get('/api/version', (req, res) => {
-  res.json({ version: 'v3', admin: 'admin@nfc.kz / admin123' });
+  res.json({ version: 'v4', admin: 'admin@nfc.kz / admin123' });
 });
 
 app.post('/api/auth/register', (req, res) => {
@@ -358,7 +360,7 @@ function applyCardUpdate(req, res) {
   const card = req.card;
   const fields = [
     'company_name', 'owner_name', 'description', 'logo',
-    'phone', 'whatsapp', 'instagram', 'tiktok', 'telegram', 'two_gis', 'website',
+    'phone', 'whatsapp', 'instagram', 'tiktok', 'telegram', 'kaspi_pay', 'two_gis', 'website',
   ];
   const sets = [];
   const vals = [];

@@ -22,6 +22,7 @@ const ICONS = {
   instagram: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
   tiktok: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.1-3.32h-3.1v13.26a2.62 2.62 0 0 1-2.6 2.5 2.6 2.6 0 0 1-1.3-4.86 2.6 2.6 0 0 1 2.6-.6V9.7a5.7 5.7 0 0 0-2.7.7 5.72 5.72 0 0 0 2.9 10.7 5.72 5.72 0 0 0 5.7-5.7V9.03a7.3 7.3 0 0 0 4.2 1.3V7.24a4.3 4.3 0 0 1-2.7-1.42z"/></svg>',
   telegram: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M11.94 0A12 12 0 1 0 24 12 12 12 0 0 0 11.94 0zm5.87 8.16l-2.03 9.57c-.15.68-.55.85-1.12.53l-3.1-2.28-1.5 1.44c-.17.17-.3.3-.63.3l.22-3.16 5.75-5.2c.25-.22-.05-.35-.39-.13l-7.1 4.48-3.06-.96c-.67-.21-.68-.67.14-.99l11.97-4.61c.55-.2 1.04.13.85.98z"/></svg>',
+  kaspi: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>',
   map: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
   globe: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
 };
@@ -52,6 +53,7 @@ function normalizeCard(card) {
     instagram: pick(card, 'instagram', 'instagram') || '',
     tiktok: pick(card, 'tiktok', 'tiktok') || '',
     telegram: pick(card, 'telegram', 'telegram') || '',
+    kaspiPay: pick(card, 'kaspiPay', 'kaspi_pay') || '',
     twoGis: pick(card, 'twoGis', 'two_gis') || '',
     website: pick(card, 'website', 'website') || '',
     design,
@@ -134,6 +136,18 @@ function instagramUrl(v) {
   return 'https://www.instagram.com/' + s + '/';
 }
 
+// Kaspi Pay: ссылка на удалённую оплату из приложения Kaspi Pay.
+// Полная ссылка возвращается без изменений, адрес без протокола дополняется https://.
+function kaspiPayUrl(v) {
+  const raw = String(v == null ? '' : v).trim().replace(/\s+/g, '');
+  if (!raw) return '';
+  if (/^https?:\/\//i.test(raw)) return raw;
+  if (/^\/\//.test(raw)) return 'https:' + raw;
+  const s = raw.replace(/^\/+/, '');
+  if (/^[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:[/?#]|$)/i.test(s)) return 'https://' + s;
+  return '';
+}
+
 function initials(name) {
   const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
   if (!parts.length) return 'N';
@@ -167,6 +181,8 @@ function buildActions(card) {
   push('tiktok', 'TikTok', tk ? `https://tiktok.com/@${tk}` : '', ICONS.tiktok);
   const tg = telegramUrl(card.telegram);
   push('telegram', 'Telegram', tg, ICONS.telegram);
+  const kaspi = kaspiPayUrl(card.kaspiPay);
+  push('kaspiPay', 'Оплатить через Kaspi Pay', kaspi, ICONS.kaspi);
   push('twoGis', '2GIS', toUrl(card.twoGis, 'https://'), ICONS.map);
   push('website', 'Сайт', toUrl(card.website, 'https://'), ICONS.globe);
 

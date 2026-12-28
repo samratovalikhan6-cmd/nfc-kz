@@ -23,6 +23,7 @@ const FIELDS = [
   { key: 'instagram', id: 'f-instagram', label: 'Instagram', ph: 'username', half: true },
   { key: 'tiktok', id: 'f-tiktok', label: 'TikTok', ph: 'username', half: true },
   { key: 'telegram', id: 'f-telegram', label: 'Telegram', ph: 'username', half: true },
+  { key: 'kaspi_pay', id: 'f-kaspi', label: 'Kaspi Pay (ссылка для оплаты)', ph: 'https://pay.kaspi.kz/pay/…', full: true },
   { key: 'two_gis', id: 'f-2gis', label: '2GIS (ссылка)', ph: 'https://2gis.kz/…', half: true },
   { key: 'website', id: 'f-website', label: 'Веб-сайт', ph: 'https://example.kz', full: true },
 ];
@@ -641,6 +642,7 @@ window.addEventListener('beforeunload', () => {
       instagram: state.editing.instagram,
       tiktok: state.editing.tiktok,
       telegram: state.editing.telegram,
+      kaspi_pay: state.editing.kaspi_pay,
       two_gis: state.editing.two_gis,
       website: state.editing.website,
       design: state.editing.design,

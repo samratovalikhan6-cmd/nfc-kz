@@ -61,12 +61,14 @@ function makeClient() {
     instagram: 'arabika.coffee',
     tiktok: 'arabika',
     telegram: 'arabika',
+    kaspi_pay: 'https://pay.kaspi.kz/pay/test123',
     two_gis: 'https://2gis.kz/almaty',
     website: 'https://arabika.kz',
     design: { template: 'modern', bgColor: '#ffffff', textColor: '#111827', accentColor: '#6366f1', buttonShape: 'pill', buttonStyle: 'soft', logoShape: 'square', background: 'gradient' },
   });
   assert(r.status === 200 && r.data.card.company_name === 'Кофейня Арабика', 'Данные визитки сохраняются');
   assert(r.data.card.design.template === 'modern', 'Дизайн сохраняется');
+  assert(r.data.card.kaspi_pay === 'https://pay.kaspi.kz/pay/test123', 'Ссылка Kaspi Pay сохраняется');
 
   r = await c.req('GET', '/api/cards');
   assert(r.status === 200 && r.data.cards.length === 1, 'Список визиток содержит одну карточку');
@@ -81,6 +83,7 @@ function makeClient() {
   r = await c.req('GET', `/u/${liveSlug}`);
   assert(r.status === 200 && String(r.data).includes('Кофейня Арабика'), 'Опубликованная страница содержит данные компании');
   assert(String(r.data).includes('modern'), 'Публичная страница содержит дизайн');
+  assert(String(r.data).includes('https://pay.kaspi.kz/pay/test123'), 'Публичная страница содержит ссылку Kaspi Pay');
 
   console.log('=== Тест 5: Стабильность ссылки при изменении ===');
   r = await c.req('PUT', `/api/cards/${cardId}`, { company_name: 'Кофейня Арабика 2.0' });
